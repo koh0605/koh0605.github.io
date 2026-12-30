@@ -1,0 +1,24 @@
+name = "kohshoko"
+main = "src/worker.js"
+compatibility_date = "2025-01-01"
+workers_dev = false
+
+# Attach the production domain only at deploy time. DNS records for the
+# custom domain are created/managed by Cloudflare when this is deployed.
+routes = [
+  { pattern = "kohshoko.com", custom_domain = true }
+]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+html_handling = "auto-trailing-slash"
+not_found_handling = "404-page"
+
+# KV namespace kohshoko-read-counts is already created; id is reflected below.
+[[kv_namespaces]]
+binding = "READ_COUNTS"
+id = "354efe9392a14ca3b81ab3591844f6f5"
+
+[observability]
+enabled = false
